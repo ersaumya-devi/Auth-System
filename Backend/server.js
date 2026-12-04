@@ -10,8 +10,7 @@ const app = express();
 const allowedOrigins = [
   "https://frontend-ivory-eight-95.vercel.app",
   "http://localhost:5173",
-  "https://auth-system-cirawfv4j-saumya-devis-projects.vercel.app",
-  "https://www.auth-system-cirawfv4j-saumya-devis-projects.vercel.app"
+  "https://www.frontend-ivory-eight-95.vercel.app"
 ];
 
 app.use(
