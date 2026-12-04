@@ -9,11 +9,8 @@ const authRoutes = require("./routes/authRoutes");
 const app = express();
 
 const allowedOrigins = [
-  "https://frontend-ivory-eight-95.vercel.app",
+  "https://auth-system-bd.onrender.com",
   "http://localhost:5173",
-  "https://www.frontend-ivory-eight-95.vercel.app"
-
-
 ];
 
 const corsOptions = {
