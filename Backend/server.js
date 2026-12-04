@@ -9,7 +9,7 @@ const authRoutes = require("./routes/authRoutes");
 const app = express();
 
 const allowedOrigins = [
-  "https://auth-system-bd.onrender.com",
+  "https://auth-system-drs7.onrender.com",
   "http://localhost:5173",
 ];
 
