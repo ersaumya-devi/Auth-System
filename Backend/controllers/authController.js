@@ -108,6 +108,47 @@ const registerUser = async (req, res) => {
     })
 
     if (existingUser) {
+      if (
+        existingUser.email === email &&
+        existingUser.phone === phone &&
+        !existingUser.isEmailVerified
+      ) {
+        const { otp, otpHash } = generateOTP()
+
+        existingUser.otpHash = otpHash
+        existingUser.otpExpiresAt = new Date(Date.now() + 5 * 60 * 1000)
+        existingUser.otpPurpose = 'email-verification'
+        existingUser.otpAttempts = 0
+        existingUser.lastOtpSentAt = new Date()
+
+        await existingUser.save()
+
+        try {
+          await sendOTPEmail(
+            email,
+            existingUser.name,
+            otp,
+            'email-verification'
+          )
+        } catch (emailError) {
+          console.error('Registration Email Error:', emailError)
+
+          return res.status(500).json({
+            message: 'Unable to send OTP email. Please check email configuration.'
+          })
+        }
+
+        return res.status(200).json({
+          message: 'Registration already started. Verification OTP resent.',
+          user: {
+            id: existingUser._id,
+            name: existingUser.name,
+            email: existingUser.email,
+            phone: existingUser.phone
+          }
+        })
+      }
+
       return res.status(409).json({
         message: 'Email or phone number already registered'
       })
