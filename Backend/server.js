@@ -1,3 +1,4 @@
+
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
@@ -9,29 +10,30 @@ const app = express();
 
 const allowedOrigins = [
   "https://frontend-ivory-eight-95.vercel.app",
-  "http://localhost:5173",
-  "https://www.frontend-ivory-eight-95.vercel.app"
+  "http://localhost:5173"
 ];
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
-      }
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
 
-      return callback(new Error("CORS blocked: " + origin));
-    },
-    credentials: true,
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"]
-  })
-);
+    return callback(new Error("CORS blocked: " + origin));
+  },
+  credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+};
+
+// CORS middleware must come before routes
+app.use(cors(corsOptions));
+app.options(/.*/, cors(corsOptions));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Health check (does not require database)
+// Health check
 app.get("/", (req, res) => {
   res.status(200).json({
     success: true,
@@ -39,7 +41,7 @@ app.get("/", (req, res) => {
   });
 });
 
-// Database connection for API requests
+// Database connection
 app.use("/api", async (req, res, next) => {
   try {
     await connectDB();
