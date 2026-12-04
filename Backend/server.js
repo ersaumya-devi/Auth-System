@@ -10,7 +10,10 @@ const app = express();
 
 const allowedOrigins = [
   "https://frontend-ivory-eight-95.vercel.app",
-  "http://localhost:5173"
+  "http://localhost:5173",
+  "https://www.frontend-ivory-eight-95.vercel.app"
+
+
 ];
 
 const corsOptions = {
