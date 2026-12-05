@@ -3,6 +3,8 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { loginWithPassword, setAccessToken } from '../services/authService'
 import { useToast } from '../context/useToast'
+import { AuthLayout } from '../Components/AuthLayout'
+import { Mail, Lock, ArrowLeft, LogIn } from 'lucide-react'
 
 const Login = () => {
   const navigate = useNavigate()
@@ -49,66 +51,115 @@ const Login = () => {
     }
   }
 
-  return (
-    <div className="min-h-screen flex justify-center items-center bg-gray-100">
-      <div className="bg-white p-10 rounded-2xl shadow-xl w-full max-w-md">
+  const inputClasses = 'input-field-icon'
 
-        <h1 className="text-3xl font-bold text-center mb-2">
+  const labelClasses = 'label'
+
+  const errorClasses = 'error-text'
+
+  return (
+    <AuthLayout>
+      <button
+        type="button"
+        onClick={() => navigate('/')}
+        className="mb-7 flex items-center gap-2 text-text-secondary transition-all duration-200 hover:-translate-x-0.5 hover:text-primary"
+      >
+        <ArrowLeft size={18} />
+        Back to Login
+      </button>
+
+      <div className="text-center">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-inner">
+          <LogIn size={30} />
+        </div>
+
+        <h1 className="font-display text-3xl font-bold tracking-tight text-text">
           Welcome Back
         </h1>
 
-        <p className="text-gray-500 text-center mb-8">
+        <p className="mt-2 text-sm text-text-secondary sm:text-base">
           Login with your email and password
         </p>
+      </div>
 
-        <input
-          type="email"
-          placeholder="Enter Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="w-full border p-3 rounded-lg mb-4"
-        />
+      <div className="mt-8 space-y-5">
+        <div>
+          <label htmlFor="email" className={labelClasses}>
+            Email Address
+          </label>
 
-        <input
-          type="password"
-          placeholder="Enter Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className="w-full border p-3 rounded-lg mb-4"
-        />
+          <div className="relative">
+            <Mail
+              size={19}
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted"
+            />
 
-        <div className="flex justify-end mb-4">
+            <input
+              id="email"
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className={inputClasses}
+              autoComplete="email"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="password" className={`${labelClasses} mt-1`}>
+            Password
+          </label>
+
+          <div className="relative">
+            <Lock
+              size={19}
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted"
+            />
+
+            <input
+              id="password"
+              type="password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={inputClasses}
+              autoComplete="current-password"
+            />
+          </div>
+        </div>
+
+        <div className="flex justify-end">
           <button
+            type="button"
             onClick={() => navigate('/forgot-password')}
-            className="text-blue-600 text-sm font-medium hover:underline"
+            className="text-sm font-medium text-primary transition-colors hover:text-primary-hover hover:underline"
           >
             Forgot Password?
           </button>
         </div>
 
-        {error && (
-          <p className="text-red-500 text-sm text-center mb-4">
-            {error}
-          </p>
-        )}
+        {error && <p className={errorClasses}>{error}</p>}
 
         <button
           onClick={handleLogin}
           disabled={loading}
-          className="w-full bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 disabled:opacity-50"
+          className="btn-primary-lg mt-2"
         >
           {loading ? 'Logging in...' : 'Login'}
         </button>
+      </div>
 
+      <p className="mt-7 text-center text-sm text-text-secondary">
+        Don't have an account?{' '}
         <button
           onClick={() => navigate('/')}
-          className="w-full text-gray-500 mt-4"
+          className="font-bold text-primary transition-colors hover:text-primary-hover hover:underline"
         >
-          Create New Account
+          Sign Up
         </button>
-
-      </div>
-    </div>
+      </p>
+    </AuthLayout>
   )
 }
 

@@ -2,71 +2,47 @@
 import { useNavigate } from 'react-router-dom'
 import { Mail, Phone, ArrowLeft, ShieldCheck } from 'lucide-react'
 
+import { AuthLayout } from '../Components/AuthLayout'
+
 const AuthMethod = () => {
   const navigate = useNavigate()
 
   return (
-    <div className="min-h-screen flex items-center justify-center 
-      bg-gradient-to-br from-indigo-100 via-blue-50 to-purple-100 
-      px-4 py-8 overflow-hidden relative">
-
-      {/* Background Blur Effects */}
-      <div className="absolute top-10 left-10 w-64 h-64 
-        bg-blue-300 rounded-full blur-3xl opacity-30 animate-pulse" />
-
-      <div className="absolute bottom-10 right-10 w-64 h-64 
-        bg-purple-300 rounded-full blur-3xl opacity-30 animate-pulse" />
-
-      {/* Main Card */}
-      <div className="relative w-full max-w-md bg-white/90 
-        backdrop-blur-xl p-6 sm:p-10 rounded-3xl 
-        shadow-2xl border border-white
-        animate-[fadeIn_0.7s_ease-out]">
-
-        {/* Icon */}
-        <div className="flex justify-center mb-6">
-          <div className="bg-gradient-to-br from-blue-600 to-indigo-600 
-            p-4 rounded-2xl shadow-lg shadow-blue-200">
-            <ShieldCheck size={36} className="text-white" />
-          </div>
+    <AuthLayout>
+      <div className="text-center">
+        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-linear-to-br from-primary to-primary-deep text-white shadow-lg shadow-primary/30">
+          <ShieldCheck size={32} />
         </div>
 
-        {/* Heading */}
-        <h1 className="text-2xl sm:text-3xl font-bold 
-          text-center text-gray-800 mb-2">
+        <h1 className="font-display text-3xl font-bold tracking-tight text-text">
           Welcome Back!
         </h1>
 
-        <p className="text-gray-500 text-center mb-8 text-sm sm:text-base">
+        <p className="mt-2 text-sm text-text-secondary sm:text-base">
           Choose your preferred login method
         </p>
+      </div>
 
+      <div className="mt-8 space-y-4">
         {/* Email Login */}
         <button
           onClick={() => navigate('/email-password')}
-          className="group w-full flex items-center gap-4 
-            bg-gradient-to-r from-blue-600 to-indigo-600
-            text-white p-4 rounded-2xl mb-4
-            shadow-lg shadow-blue-200
-            hover:shadow-xl hover:shadow-blue-300
-            hover:-translate-y-1 active:scale-95
-            transition-all duration-300"
+          className="group w-full flex items-center gap-4 rounded-2xl bg-linear-to-r from-primary to-primary-deep p-4 text-left text-white shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40 active:scale-[0.98]"
         >
-          <div className="bg-white/20 p-3 rounded-xl 
-            group-hover:rotate-12 transition-transform duration-300">
+          <span className="rounded-xl bg-white/20 p-3 transition-transform duration-300 group-hover:rotate-12">
             <Mail size={24} />
-          </div>
+          </span>
 
-          <div className="text-left flex-1">
-            <h3 className="font-semibold text-base sm:text-lg">
+          <span className="flex-1">
+            <span className="block font-semibold text-base sm:text-lg">
               Login with Email
-            </h3>
-            <p className="text-blue-100 text-xs sm:text-sm">
+            </span>
+            <span className="mt-0.5 block text-xs text-white/80 sm:text-sm">
               Continue using email and password
-            </p>
-          </div>
+            </span>
+          </span>
 
-          <span className="text-xl group-hover:translate-x-1 transition-transform">
+          <span className="text-xl text-white/80 transition-transform duration-300 group-hover:translate-x-1">
             →
           </span>
         </button>
@@ -74,66 +50,41 @@ const AuthMethod = () => {
         {/* Phone Login */}
         <button
           onClick={() => navigate('/phone-login')}
-          className="group w-full flex items-center gap-4 
-            bg-gradient-to-r from-emerald-500 to-green-600
-            text-white p-4 rounded-2xl
-            shadow-lg shadow-green-200
-            hover:shadow-xl hover:shadow-green-300
-            hover:-translate-y-1 active:scale-95
-            transition-all duration-300"
+          className="group w-full flex items-center gap-4 rounded-2xl bg-linear-to-r from-primary-deep via-primary to-primary-hover p-4 text-left text-white shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40 active:scale-[0.98]"
         >
-          <div className="bg-white/20 p-3 rounded-xl 
-            group-hover:rotate-12 transition-transform duration-300">
+          <span className="rounded-xl bg-white/20 p-3 transition-transform duration-300 group-hover:rotate-12">
             <Phone size={24} />
-          </div>
+          </span>
 
-          <div className="text-left flex-1">
-            <h3 className="font-semibold text-base sm:text-lg">
+          <span className="flex-1">
+            <span className="block font-semibold text-base sm:text-lg">
               Login with Number
-            </h3>
-            <p className="text-green-100 text-xs sm:text-sm">
+            </span>
+            <span className="mt-0.5 block text-xs text-white/80 sm:text-sm">
               Continue using your mobile number
-            </p>
-          </div>
+            </span>
+          </span>
 
-          <span className="text-xl group-hover:translate-x-1 transition-transform">
+          <span className="text-xl text-white/80 transition-transform duration-300 group-hover:translate-x-1">
             →
           </span>
         </button>
-
-        {/* Back Button */}
-        <button
-          onClick={() => navigate('/')}
-          className="flex items-center justify-center gap-2 
-            mx-auto mt-7 text-gray-500 font-medium
-            hover:text-indigo-600 transition-all duration-300
-            hover:-translate-x-1"
-        >
-          <ArrowLeft size={18} />
-          Back to Home
-        </button>
-
-        {/* Footer */}
-        <p className="text-center text-gray-400 text-xs mt-8">
-          Secure & Easy Login Experience
-        </p>
-
       </div>
 
-      {/* Animation */}
-      <style>{`
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(25px) scale(0.97);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-          }
-        }
-      `}</style>
-    </div>
+      {/* Back Button */}
+      <button
+        onClick={() => navigate('/')}
+        className="mx-auto mt-7 flex items-center justify-center gap-2 rounded-xl px-4 py-2 font-medium text-text-secondary transition-all duration-300 hover:-translate-x-1 hover:text-primary"
+      >
+        <ArrowLeft size={18} />
+        Back to Home
+      </button>
+
+      {/* Footer */}
+      <p className="mt-8 text-center text-xs text-text-muted">
+        Secure &amp; Easy Login Experience
+      </p>
+    </AuthLayout>
   )
 }
 

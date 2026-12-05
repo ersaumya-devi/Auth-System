@@ -5,6 +5,8 @@ import { Eye, EyeOff, Mail, Lock, ArrowLeft } from 'lucide-react'
 import { loginWithPassword, setAccessToken } from '../services/authService'
 import { useToast } from '../context/useToast'
 
+import { AuthLayout } from '../Components/AuthLayout'
+
 const EmailPassword = () => {
   const navigate = useNavigate()
   const toast = useToast()
@@ -66,137 +68,135 @@ const EmailPassword = () => {
     }
   }
 
+  const inputClasses = 'input-field-icon'
+
+  const errorClasses = 'error-text'
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-100 px-4 py-8">
+    <AuthLayout>
+      <button
+        type="button"
+        onClick={() => navigate('/login')}
+        className="mb-7 flex items-center gap-2 text-text-secondary transition-all duration-200 hover:-translate-x-0.5 hover:text-primary"
+      >
+        <ArrowLeft size={18} />
+        Back
+      </button>
 
-      <div className="w-full max-w-md bg-white/90 backdrop-blur-xl p-8 sm:p-10 rounded-3xl shadow-2xl border border-white">
-
-        <button
-          onClick={() => navigate('/login')}
-          className="flex items-center gap-2 text-gray-500 hover:text-blue-600 mb-7 transition"
-        >
-          <ArrowLeft size={18} />
-          Back
-        </button>
-
-        <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center">
-            <Lock size={30} />
-          </div>
-
-          <h1 className="text-3xl font-bold text-gray-800">
-            Welcome Back
-          </h1>
-
-          <p className="text-gray-500 mt-2">
-            Login with your email and password
-          </p>
+      <div className="text-center">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-inner">
+          <Lock size={30} />
         </div>
 
-        <form onSubmit={handleLogin}>
+        <h1 className="font-display text-3xl font-bold tracking-tight text-text">
+          Welcome Back
+        </h1>
 
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
-            Email Address
-          </label>
-
-          <div className="relative mb-5">
-            <Mail
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-              size={19}
-            />
-
-            <input
-              type="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value)
-                setError('')
-              }}
-              className="w-full border border-gray-200 pl-12 pr-4 py-3.5 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
-            />
-          </div>
-
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
-            Password
-          </label>
-
-          <div className="relative mb-4">
-            <Lock
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-              size={19}
-            />
-
-            <input
-              type={showPassword ? 'text' : 'password'}
-              placeholder="Enter your password"
-              value={password}
-              onChange={(e) => {
-                setPassword(e.target.value)
-                setError('')
-              }}
-              className="w-full border border-gray-200 pl-12 pr-12 py-3.5 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
-            />
-
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-600"
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
-            >
-              {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
-            </button>
-          </div>
-
-          {error && (
-            <p className="text-red-500 text-sm mb-4 text-center">
-              {error}
-            </p>
-          )}
-
-          <div className="flex justify-end mb-6">
-            <button
-              type="button"
-              onClick={() => navigate('/forgot-password')}
-              className="text-sm text-blue-600 hover:text-blue-800 font-medium"
-            >
-              Forgot Password?
-            </button>
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-blue-200 transition disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {loading ? 'Logging in...' : 'Login'}
-          </button>
-
-        </form>
-
-        <p className="text-center text-gray-500 text-sm mt-7">
-          Don't have an account?{' '}
-          <button
-            onClick={() => navigate('/')}
-            className="text-blue-600 font-semibold hover:underline"
-          >
-            Sign Up
-          </button>
+        <p className="mt-2 text-sm text-text-secondary sm:text-base">
+          Login with your email and password
         </p>
+      </div>
 
-        <p className="text-center text-gray-400 text-xs mt-4">
-          Prefer not to use a password?{' '}
+      <form onSubmit={handleLogin} className="mt-8">
+        <label htmlFor="email" className="label">
+          Email Address
+        </label>
+
+        <div className="relative">
+          <Mail
+            size={19}
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted"
+          />
+
+          <input
+            id="email"
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value)
+              setError('')
+            }}
+            className={inputClasses}
+            autoComplete="email"
+          />
+        </div>
+
+        <label htmlFor="password" className={`label mt-5`}>
+          Password
+        </label>
+
+        <div className="relative">
+          <Lock
+            size={19}
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted"
+          />
+
+          <input
+            id="password"
+            type={showPassword ? 'text' : 'password'}
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => {
+              setPassword(e.target.value)
+              setError('')
+            }}
+            className={inputClasses}
+            autoComplete="current-password"
+          />
+
           <button
             type="button"
-            onClick={() => navigate('/email-otp')}
-            className="text-blue-600 font-semibold hover:underline"
+            onClick={() => setShowPassword(!showPassword)}
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-text-muted transition-colors hover:text-primary"
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
           >
-            Login with verification code
+            {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
           </button>
-        </p>
+        </div>
 
-      </div>
-    </div>
+        {error && <p className={errorClasses}>{error}</p>}
+
+        <div className="mt-5 flex justify-end">
+          <button
+            type="button"
+            onClick={() => navigate('/forgot-password')}
+            className="text-sm font-medium text-primary transition-colors hover:text-primary-hover hover:underline"
+          >
+            Forgot Password?
+          </button>
+        </div>
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="btn-primary-lg mt-6"
+        >
+          {loading ? 'Logging in...' : 'Login'}
+        </button>
+      </form>
+
+      <p className="mt-7 text-center text-sm text-text-secondary">
+        Don't have an account?{' '}
+        <button
+          onClick={() => navigate('/')}
+          className="font-semibold text-primary transition-colors hover:underline"
+        >
+          Sign Up
+        </button>
+      </p>
+
+      <p className="mt-4 text-center text-xs text-text-muted">
+        Prefer not to use a password?{' '}
+        <button
+          type="button"
+          onClick={() => navigate('/email-otp')}
+          className="font-semibold text-primary transition-colors hover:underline"
+        >
+          Login with verification code
+        </button>
+      </p>
+    </AuthLayout>
   )
 }
 

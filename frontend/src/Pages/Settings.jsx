@@ -13,35 +13,35 @@ const Settings = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       <Navbar />
 
       <main className="min-w-0 flex-1 p-5 sm:p-8">
-        <div className="mb-8">
-          <h1 className="text-2xl font-bold text-gray-800 sm:text-3xl">
+        <div className="mb-8 sm:mb-10">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-text sm:text-3xl">
             Account Settings
           </h1>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-text-secondary">
             Manage your account preferences.
           </p>
         </div>
 
-        <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
+        <div className="card rounded-2xl border-secondary bg-surface p-6 shadow-sm sm:p-8">
+          <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary text-primary">
             <SettingsIcon size={25} />
           </div>
 
-          <h2 className="text-lg font-semibold text-gray-800">
+          <h2 className="text-lg font-semibold text-text">
             Preferences
           </h2>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-text-secondary">
             Your account preferences will appear here once the settings API is
             connected.
           </p>
 
-          <div className="mt-6 flex items-center gap-3 rounded-lg bg-green-50 p-3 text-sm text-green-700">
+          <div className="mt-6 flex items-center gap-3 rounded-xl bg-success/10 p-3 text-sm text-success">
             <ShieldCheck size={18} />
             Account security controls managed from the dashboard
           </div>

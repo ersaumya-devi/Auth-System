@@ -1,4 +1,135 @@
+
 @import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
+
+  /* Dark Navy Theme */
+  --color-primary: #C6535E;
+  --color-primary-hover: #B34752;
+  --color-primary-deep: #A8404B;
+
+  --color-secondary: #344158;
+  --color-background: #080D1C;
+  --color-surface: #1E2A3D;
+  --color-surface-soft: #29364B;
+
+  --color-text: #F8FAFC;
+  --color-text-secondary: #A5B1C2;
+  --color-text-muted: #8290A5;
+
+  /* Accent Colors */
+  --color-accent: #3B82F6;
+  --color-success: #10B981;
+  --color-error: #F05268;
+  --color-warning: #F59E0B;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.18);
+  --shadow-md: 0 10px 30px rgba(0,0,0,0.25);
+
+  --animate-fade-in: fade-in 0.7s ease-out;
+  --animate-fade-up: fade-up 0.6s ease-out;
+}
+
+:root {
+  --font-xs: 12px;
+  --font-sm: 14px;
+  --font-md: 16px;
+  --font-lg: 20px;
+  --font-xl: 28px;
+  --font-2xl: 36px;
+
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background font-sans text-text antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .input-field {
+    @apply w-full rounded-xl border border-secondary bg-surface-soft py-3.5 text-text placeholder:text-text-muted shadow-sm outline-none transition-all duration-200 focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .input-field-icon {
+    @apply w-full rounded-xl border border-secondary bg-surface-soft py-3.5 pl-12 pr-4 text-text placeholder:text-text-muted shadow-sm outline-none transition-all duration-200 focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-primary py-3.5 font-semibold text-white shadow-lg shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-xl active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary-lg {
+    @apply inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-primary py-4 font-semibold text-white shadow-lg shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-xl active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .card {
+    @apply rounded-3xl border border-secondary bg-surface shadow-md;
+  }
+
+  .label {
+    @apply mb-2 block text-sm font-semibold text-text;
+  }
+
+  .muted-text {
+    @apply text-sm text-text-secondary;
+  }
+
+  .error-text {
+    @apply rounded-xl border border-error/20 bg-error/10 px-4 py-3 text-center text-sm text-error;
+  }
+
+  .success-text {
+    @apply rounded-xl border border-success/20 bg-success/10 px-4 py-3 text-center text-sm text-success;
+  }
+}
+
+.toast-item {
+  animation: toast-in 0.25s ease-out;
+}
+
+.toast-item.toast-leave {
+  animation: toast-out 0.25s ease-in forwards;
+}
 
 @keyframes toast-in {
   from {
@@ -21,11 +152,4 @@
     transform: translateX(24px);
   }
 }
-
-.toast-item {
-  animation: toast-in 0.25s ease-out;
-}
-
-.toast-item.toast-leave {
-  animation: toast-out 0.25s ease-in forwards;
-}
+ 

@@ -5,6 +5,8 @@ import { useToast } from '../context/useToast'
 import { verifyPhoneOTP, sendPhoneOTP, setAccessToken } from '../services/authService'
 import { Phone, ArrowLeft, ShieldCheck } from 'lucide-react'
 
+import { AuthLayout } from '../Components/AuthLayout'
+
 const VerifyPhoneOTP = () => {
   const navigate = useNavigate()
   const location = useLocation()
@@ -70,7 +72,7 @@ const VerifyPhoneOTP = () => {
     e.preventDefault()
 
     if (!phone) {
-      toast.error('Please go back and enter your mobile number')
+      toast.error('Please go back and enter your mobile numbers')
       navigate('/phone-login')
       return
     }
@@ -119,112 +121,100 @@ const VerifyPhoneOTP = () => {
     }
   }
 
+  const inputClasses =
+    'input-field w-full rounded-xl border border-secondary bg-surface-soft py-4 text-center text-2xl font-bold tracking-[10px] text-text placeholder:text-text-muted shadow-sm outline-none transition-all duration-200 focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/10 disabled:cursor-not-allowed disabled:opacity-60'
+
+  const errorClasses = 'error-text'
+
+  const successClasses = 'success-text'
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
-      <div className="bg-white p-8 sm:p-10 rounded-2xl shadow-xl w-full max-w-md">
-        <button
-          type="button"
-          onClick={() => navigate('/phone-login')}
-          className="flex items-center gap-2 text-gray-500 hover:text-blue-600 mb-7 transition"
-        >
-          <ArrowLeft size={18} />
-          Back
-        </button>
+    <AuthLayout>
+      <button
+        type="button"
+        onClick={() => navigate('/phone-login')}
+        className="mb-7 flex items-center gap-2 text-text-secondary transition-all duration-200 hover:-translate-x-0.5 hover:text-primary"
+      >
+        <ArrowLeft size={18} />
+        Back
+      </button>
 
-        <div className="text-center mb-8">
-
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center">
-            <ShieldCheck size={32} />
-          </div>
-
-          <h1 className="text-3xl font-bold text-gray-800">
-            Verify Phone OTP
-          </h1>
-
-          <p className="text-gray-500 mt-2">
-            Enter the 6-digit OTP sent to your phone
-          </p>
-
+      <div className="text-center">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-inner">
+          <ShieldCheck size={32} />
         </div>
 
-        {phone && (
-          <div className="flex items-center justify-center gap-2 bg-blue-50 rounded-xl p-3 mb-6">
-            <Phone size={17} className="text-blue-600" />
-            <p className="text-sm text-blue-700 break-all">
-              {phone}
-            </p>
-          </div>
-        )}
+        <h1 className="font-display text-3xl font-bold tracking-tight text-text">
+          Verify Phone OTP
+        </h1>
 
-        <form onSubmit={handleVerify}>
-
-          <input
-            type="text"
-            value={otp}
-            onChange={(e) => {
-              setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))
-              setError('')
-              setMessage('')
-            }}
-            maxLength="6"
-            placeholder="Enter 6-digit OTP"
-            disabled={loading}
-            className="w-full border border-gray-200 p-3 rounded-lg mb-4 text-center tracking-widest disabled:opacity-60"
-          />
-
-          {error && (
-            <p className="text-red-500 text-sm text-center mb-4">
-              {error}
-            </p>
-          )}
-
-          {message && (
-            <p className="text-green-600 text-sm text-center mb-4">
-              {message}
-            </p>
-          )}
-
-          <button
-            type="submit"
-            disabled={loading || otp.length !== 6}
-            className="w-full bg-blue-600 text-white p-3 rounded-lg disabled:opacity-50"
-          >
-            {loading ? 'Verifying...' : 'Verify OTP'}
-          </button>
-
-        </form>
-
-        <div className="text-center mt-6">
-
-          <p className="text-gray-500 text-sm mb-3">
-            Didn't receive the OTP?
-          </p>
-
-          <button
-            type="button"
-            onClick={handleResendOTP}
-            disabled={loading || resendLoading || cooldown > 0}
-            className="text-blue-600 font-semibold hover:text-blue-800 disabled:text-gray-400 disabled:cursor-not-allowed transition"
-          >
-            {resendLoading
-              ? 'Sending OTP...'
-              : cooldown > 0
-                ? `Resend OTP in ${cooldown}s`
-                : 'Resend OTP'}
-          </button>
-
-        </div>
-
-        <button
-          type="button"
-          onClick={() => navigate('/phone-login')}
-          className="w-full text-gray-500 mt-4"
-        >
-          Back to Phone Login
-        </button>
-
+        <p className="mt-2 text-sm text-text-secondary sm:text-base">
+          Enter the 6-digit OTP sent to your phone
+        </p>
       </div>
-    </div>
+
+      {phone && (
+        <div className="mt-6 flex items-center justify-center gap-2 rounded-xl border border-secondary bg-surface-soft px-4 py-3">
+          <Phone size={17} className="shrink-0 text-primary" />
+          <p className="text-sm break-all text-text-secondary">{phone}</p>
+        </div>
+      )}
+
+      <form onSubmit={handleVerify} className="mt-6">
+        <input
+          type="text"
+          value={otp}
+          onChange={(e) => {
+            setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))
+            setError('')
+            setMessage('')
+          }}
+          maxLength="6"
+          placeholder="Enter 6-digit OTP"
+          disabled={loading}
+          className={inputClasses}
+        />
+
+        {error && <p className={errorClasses}>{error}</p>}
+
+        {message && <p className={successClasses}>{message}</p>}
+
+        <button
+          type="submit"
+          disabled={loading || otp.length !== 6}
+          className="btn-primary-lg mt-6"
+        >
+          {loading ? 'Verifying...' : 'Verify OTP'}
+        </button>
+      </form>
+
+      <div className="mt-6 text-center">
+        <p className="mb-3 text-sm text-text-secondary">
+          Didn't receive the OTP?
+        </p>
+
+        <button
+          type="button"
+          onClick={handleResendOTP}
+          disabled={loading || resendLoading || cooldown > 0}
+          className="font-semibold text-primary transition-colors hover:text-primary-hover disabled:cursor-not-allowed disabled:text-text-muted"
+        >
+          {resendLoading
+            ? 'Sending OTP...'
+            : cooldown > 0
+              ? `Resend OTP in ${cooldown}s`
+              : 'Resend OTP'}
+        </button>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => navigate('/phone-login')}
+        className="mt-6 w-full rounded-xl bg-secondary/60 py-3.5 font-semibold text-text-secondary transition-colors hover:bg-secondary"
+      >
+        Back to Phone Login
+      </button>
+    </AuthLayout>
   )
 }
 

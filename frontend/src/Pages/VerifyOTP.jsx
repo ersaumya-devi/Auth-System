@@ -5,6 +5,8 @@ import { verifyOTP, resendOTP, setAccessToken } from '../services/authService'
 import { useToast } from '../context/useToast'
 import { ShieldCheck, ArrowLeft, Mail } from 'lucide-react'
 
+import { AuthLayout } from '../Components/AuthLayout'
+
 const VerifyOTP = () => {
   const navigate = useNavigate()
   const location = useLocation()
@@ -151,111 +153,98 @@ const VerifyOTP = () => {
     }
   }
 
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-100 px-4 py-8">
+  const inputClasses =
+    'input-field w-full rounded-xl border border-secondary bg-surface-soft py-4 text-center text-2xl font-bold tracking-[10px] text-text placeholder:text-text-muted shadow-sm outline-none transition-all duration-200 focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/10 disabled:cursor-not-allowed disabled:opacity-60'
 
-      <div className="w-full max-w-md bg-white/90 backdrop-blur-xl p-8 sm:p-10 rounded-3xl shadow-2xl border border-white">
+  const errorClasses = 'error-text'
+
+  const successClasses = 'success-text'
+
+  return (
+    <AuthLayout>
+      <button
+        type="button"
+        onClick={() => navigate('/')}
+        className="mb-7 flex items-center gap-2 text-text-secondary transition-all duration-200 hover:-translate-x-0.5 hover:text-primary"
+      >
+        <ArrowLeft size={18} />
+        Back
+      </button>
+
+      <div className="text-center">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-inner">
+          <ShieldCheck size={32} />
+        </div>
+
+        <h1 className="font-display text-3xl font-bold tracking-tight text-text">
+          Verify OTP
+        </h1>
+
+        <p className="mt-2 text-sm text-text-secondary sm:text-base">
+          Enter the 6-digit verification code sent to your email
+        </p>
+      </div>
+
+      {email && (
+        <div className="mt-6 flex items-center justify-center gap-2 rounded-xl border border-secondary bg-surface-soft px-4 py-3">
+          <Mail size={17} className="shrink-0 text-primary" />
+          <p className="text-sm break-all text-text-secondary">{email}</p>
+        </div>
+      )}
+
+      <form onSubmit={handleVerifyOTP} className="mt-6">
+        <input
+          type="text"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          maxLength={6}
+          value={otp}
+          onChange={(e) => {
+            setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))
+            setError('')
+            setMessage('')
+          }}
+          placeholder="Enter 6-digit OTP"
+          disabled={loading}
+          className={inputClasses}
+        />
+
+        {error && <p className={errorClasses}>{error}</p>}
+
+        {message && <p className={successClasses}>{message}</p>}
+
+        <button
+          type="submit"
+          disabled={loading || otp.length !== 6}
+          className="btn-primary-lg mt-6"
+        >
+          {loading ? 'Verifying...' : 'Verify OTP'}
+        </button>
+      </form>
+
+      <div className="mt-6 text-center">
+        <p className="mb-3 text-sm text-text-secondary">
+          Didn't receive the OTP?
+        </p>
 
         <button
           type="button"
-          onClick={() => navigate('/')}
-          className="flex items-center gap-2 text-gray-500 hover:text-blue-600 mb-7 transition"
+          onClick={handleResendOTP}
+          disabled={loading || resendLoading || cooldown > 0}
+          className="font-semibold text-primary transition-colors hover:text-primary-hover disabled:cursor-not-allowed disabled:text-text-muted"
         >
-          <ArrowLeft size={18} />
-          Back
+          {resendLoading
+            ? 'Sending OTP...'
+            : cooldown > 0
+              ? `Resend OTP in ${cooldown}s`
+              : 'Resend OTP'}
         </button>
-
-        <div className="text-center mb-8">
-
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center">
-            <ShieldCheck size={32} />
-          </div>
-
-          <h1 className="text-3xl font-bold text-gray-800">
-            Verify OTP
-          </h1>
-
-          <p className="text-gray-500 mt-2">
-            Enter the 6-digit verification code sent to your email
-          </p>
-
-        </div>
-
-        {email && (
-          <div className="flex items-center justify-center gap-2 bg-blue-50 rounded-xl p-3 mb-6">
-            <Mail size={17} className="text-blue-600" />
-            <p className="text-sm text-blue-700 break-all">
-              {email}
-            </p>
-          </div>
-        )}
-
-        <form onSubmit={handleVerifyOTP}>
-
-          <input
-            type="text"
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            maxLength={6}
-            value={otp}
-            onChange={(e) => {
-              setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))
-              setError('')
-              setMessage('')
-            }}
-            placeholder="Enter 6-digit OTP"
-            className="w-full border border-gray-200 p-4 rounded-xl mb-4 text-center text-md tracking-[12px] font-semibold outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
-          />
-
-          {error && (
-            <p className="text-red-500 text-sm text-center mb-4">
-              {error}
-            </p>
-          )}
-
-          {message && (
-            <p className="text-green-600 text-sm text-center mb-4">
-              {message}
-            </p>
-          )}
-
-          <button
-            type="submit"
-            disabled={loading || otp.length !== 6}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold p-3.5 rounded-xl shadow-lg shadow-blue-200 transition disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {loading ? 'Verifying...' : 'Verify OTP'}
-          </button>
-
-        </form>
-
-        <div className="text-center mt-6">
-
-          <p className="text-gray-500 text-sm mb-3">
-            Didn't receive the OTP?
-          </p>
-
-          <button
-            type="button"
-            onClick={handleResendOTP}
-            disabled={loading || resendLoading || cooldown > 0}
-            className="text-blue-600 font-semibold hover:text-blue-800 disabled:text-gray-400 disabled:cursor-not-allowed transition"
-          >
-            {resendLoading
-              ? 'Sending OTP...'
-              : cooldown > 0
-                ? `Resend OTP in ${cooldown}s`
-                : 'Resend OTP'}
-          </button>
-
-        </div>
-
-        <p className="text-center text-gray-400 text-xs mt-8">
-          Please don't share your OTP with anyone.
-        </p>
-
       </div>
-    </div>
+
+      <p className="mt-8 text-center text-xs text-text-muted">
+        Please don't share your OTP with anyone.
+      </p>
+    </AuthLayout>
   )
 }
 

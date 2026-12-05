@@ -7,6 +7,7 @@ import {
   setAccessToken
 } from '../services/authService'
 import { useToast } from '../context/useToast'
+import { AuthLayout } from '../Components/AuthLayout'
 import {
   Lock,
   Eye,
@@ -132,7 +133,7 @@ const SetPassword = () => {
         })
 
         if (loginResponse.response.ok && loginResponse.data?.accessToken) {
-          accessToken = loginResponse.data.accessToken
+          accessToken = loginResponse.data?.accessToken
         } else {
           toast.success('Password created successfully!')
           toast.error(
@@ -167,7 +168,7 @@ const SetPassword = () => {
     <div className="relative">
       <Lock
         size={19}
-        className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+        className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted"
       />
 
       <input
@@ -179,7 +180,7 @@ const SetPassword = () => {
           setError('')
         }}
         disabled={loading}
-        className="w-full border border-gray-200 pl-12 pr-12 py-3.5 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 transition"
+        className="w-full rounded-xl border border-secondary bg-surface-soft py-3.5 pl-12 pr-12 text-text placeholder:text-text-muted shadow-sm outline-none transition-all duration-200 focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/10 disabled:cursor-not-allowed disabled:opacity-60"
       />
 
       <button
@@ -187,114 +188,105 @@ const SetPassword = () => {
         onClick={onToggle}
         disabled={loading}
         aria-label={show ? 'Hide password' : 'Show password'}
-        className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-blue-600"
+        className="absolute right-4 top-1/2 -translate-y-1/2 text-text-muted transition-colors hover:text-primary disabled:cursor-not-allowed disabled:opacity-60"
       >
         {show ? <EyeOff size={19} /> : <Eye size={19} />}
       </button>
     </div>
   )
 
+  const errorClasses = 'error-text'
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-100 px-4 py-8">
-
-      <div className="w-full max-w-md bg-white/90 backdrop-blur-xl p-8 sm:p-10 rounded-3xl shadow-2xl border border-white">
-
-        <div className="text-center mb-8">
-
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center">
-            <ShieldCheck size={32} />
-          </div>
-
-          <h1 className="text-3xl font-bold text-gray-800">
-            Set Your Password
-          </h1>
-
-          <p className="text-gray-500 mt-2">
-            Create a strong password for your account
-          </p>
-
+    <AuthLayout>
+      <div className="text-center">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-inner">
+          <ShieldCheck size={32} />
         </div>
 
-        <form onSubmit={handleSubmit}>
+        <h1 className="font-display text-3xl font-bold tracking-tight text-text">
+          Set Your Password
+        </h1>
 
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
-            New Password
-          </label>
-
-          {passwordField(
-            password,
-            setPassword,
-            'Enter new password',
-            showPassword,
-            () => setShowPassword((current) => !current)
-          )}
-
-          <div className="mt-4 mb-6">
-            <p className="text-sm font-semibold text-gray-700 mb-3">
-              Password requirements
-            </p>
-
-            <div className="space-y-2">
-              {passwordRules.map((rule) => (
-                <div
-                  key={rule.label}
-                  className={`flex items-center gap-2 text-sm ${
-                    rule.valid ? 'text-green-600' : 'text-gray-400'
-                  }`}
-                >
-                  <CheckCircle2 size={16} />
-                  {rule.label}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
-            Confirm Password
-          </label>
-
-          {passwordField(
-            confirmPassword,
-            setConfirmPassword,
-            'Confirm your password',
-            showConfirmPassword,
-            () => setShowConfirmPassword((current) => !current)
-          )}
-
-          {error && (
-            <p className="text-red-500 text-sm text-center mt-4">
-              {error}
-            </p>
-          )}
-
-          {confirmPassword && (
-            <p className={`text-sm mt-3 ${
-              password === confirmPassword
-                ? 'text-green-600'
-                : 'text-red-500'
-            }`}>
-              {password === confirmPassword
-                ? 'Passwords match'
-                : 'Passwords do not match'}
-            </p>
-          )}
-
-          <button
-            type="submit"
-            disabled={loading || !password || !confirmPassword}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-blue-200 transition disabled:opacity-50 disabled:cursor-not-allowed mt-7"
-          >
-            {loading ? 'Creating Password...' : 'Create Password'}
-          </button>
-
-        </form>
-
-        <p className="text-center text-gray-400 text-xs mt-7">
-          Your password should be strong and unique.
+        <p className="mt-2 text-sm text-text-secondary sm:text-base">
+          Create a strong password for your account
         </p>
-
       </div>
-    </div>
+
+      <form onSubmit={handleSubmit} className="mt-8">
+        <label className="label">
+          New Password
+        </label>
+
+        {passwordField(
+          password,
+          setPassword,
+          'Enter new password',
+          showPassword,
+          () => setShowPassword((current) => !current)
+        )}
+
+        <div className="mt-5 mb-6">
+          <p className="mb-3 text-sm font-semibold text-text">
+            Password requirements
+          </p>
+
+          <div className="space-y-2">
+            {passwordRules.map((rule) => (
+              <div
+                key={rule.label}
+                className={`flex items-center gap-2 text-sm ${
+                  rule.valid ? 'text-success' : 'text-text-muted'
+                }`}
+              >
+                <CheckCircle2 size={16} />
+                {rule.label}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <label className="label">
+          Confirm Password
+        </label>
+
+        {passwordField(
+          confirmPassword,
+          setConfirmPassword,
+          'Confirm your password',
+          showConfirmPassword,
+          () => setShowConfirmPassword((current) => !current)
+        )}
+
+        {error && <p className={errorClasses}>{error}</p>}
+
+        {confirmPassword && (
+          <p
+            className={`mt-3 text-sm ${
+              password === confirmPassword
+                ? 'text-success'
+                : 'text-error'
+            }`}
+          >
+            {password === confirmPassword
+              ? 'Passwords match'
+              : 'Passwords do not match'}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          disabled={loading || !password || !confirmPassword}
+          className="btn-primary-lg mt-7"
+        >
+          {loading ? 'Creating Password...' : 'Create Password'}
+        </button>
+      </form>
+
+      <p className="mt-8 text-center text-xs text-text-muted">
+        Your password should be strong and unique.
+      </p>
+    </AuthLayout>
   )
 }
 

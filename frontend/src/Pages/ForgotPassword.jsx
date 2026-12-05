@@ -5,6 +5,8 @@ import { forgotPassword } from '../../src/services/authService'
 import { useToast } from '../../src/context/useToast'
 import { Mail, ArrowLeft, KeyRound } from 'lucide-react'
 
+import { AuthLayout } from '../Components/AuthLayout'
+
 const ForgotPassword = () => {
   const navigate = useNavigate()
   const toast = useToast()
@@ -63,82 +65,75 @@ const ForgotPassword = () => {
     }
   }
 
+  const inputClasses = 'input-field-icon'
+
+  const errorClasses = 'error-text'
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-100 px-4 py-8">
+    <AuthLayout>
+      <button
+        type="button"
+        onClick={() => navigate('/email-password')}
+        className="mb-7 flex items-center gap-2 text-text-secondary transition-all duration-200 hover:-translate-x-0.5 hover:text-primary"
+      >
+        <ArrowLeft size={18} />
+        Back to Login
+      </button>
 
-      <div className="w-full max-w-md bg-white/90 backdrop-blur-xl p-8 sm:p-10 rounded-3xl shadow-2xl border border-white">
-
-        <button
-          type="button"
-          onClick={() => navigate('/email-password')}
-          className="flex items-center gap-2 text-gray-500 hover:text-blue-600 mb-7 transition"
-        >
-          <ArrowLeft size={18} />
-          Back to Login
-        </button>
-
-        <div className="text-center mb-8">
-
-          <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center">
-            <KeyRound size={32} />
-          </div>
-
-          <h1 className="text-3xl font-bold text-gray-800">
-            Forgot Password?
-          </h1>
-
-          <p className="text-gray-500 mt-2">
-            Enter your registered email to receive a password reset OTP.
-          </p>
-
+      <div className="text-center">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-inner">
+          <KeyRound size={32} />
         </div>
 
-        <form onSubmit={handleSubmit}>
+        <h1 className="font-display text-3xl font-bold tracking-tight text-text">
+          Forgot Password?
+        </h1>
 
-          <label className="block text-sm font-semibold text-gray-700 mb-2">
-            Email Address
-          </label>
-
-          <div className="relative mb-4">
-            <Mail
-              size={19}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
-            />
-
-            <input
-              type="email"
-              placeholder="Enter your registered email"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value)
-                setError('')
-              }}
-              className="w-full border border-gray-200 pl-12 pr-4 py-3.5 rounded-xl outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
-            />
-          </div>
-
-          {error && (
-            <p className="text-red-500 text-sm text-center mb-4">
-              {error}
-            </p>
-          )}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 rounded-xl shadow-lg shadow-blue-200 transition disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {loading ? 'Sending OTP...' : 'Send Reset OTP'}
-          </button>
-
-        </form>
-
-        <p className="text-center text-gray-400 text-xs mt-7">
-          We will send a verification code to your registered email.
+        <p className="mt-2 text-sm text-text-secondary sm:text-base">
+          Enter your registered email to receive a password reset OTP.
         </p>
-
       </div>
-    </div>
+
+      <form onSubmit={handleSubmit} className="mt-8">
+        <label htmlFor="email" className="label">
+          Email Address
+        </label>
+
+        <div className="relative">
+          <Mail
+            size={19}
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-text-muted"
+          />
+
+          <input
+            id="email"
+            type="email"
+            placeholder="Enter your registered email"
+            value={email}
+            onChange={(e) => {
+              setEmail(e.target.value)
+              setError('')
+            }}
+            className={inputClasses}
+            autoComplete="email"
+          />
+        </div>
+
+        {error && <p className={errorClasses}>{error}</p>}
+
+        <button
+          type="submit"
+          disabled={loading}
+          className="btn-primary-lg mt-6"
+        >
+          {loading ? 'Sending OTP...' : 'Send Reset OTP'}
+        </button>
+      </form>
+
+      <p className="mt-8 text-center text-xs text-text-muted">
+        We will send a verification code to your registered email.
+      </p>
+    </AuthLayout>
   )
 }
 

@@ -8,6 +8,9 @@ import {
 } from '../services/authService'
 import { useToast } from '../context/useToast'
 
+import { AuthLayout } from '../Components/AuthLayout'
+import { ShieldCheck } from 'lucide-react'
+
 const ResetPassword = () => {
   const navigate = useNavigate()
   const location = useLocation()
@@ -131,7 +134,7 @@ const ResetPassword = () => {
     show,
     onToggle
   ) => (
-    <div className="relative">
+    <div className="relative mb-4">
       <input
         type={show ? 'text' : 'password'}
         placeholder={placeholder}
@@ -140,7 +143,7 @@ const ResetPassword = () => {
           onChange(e.target.value)
           setError('')
         }}
-        className="w-full border p-3 rounded-lg mb-4 pr-16"
+        className="input-field w-full rounded-xl border border-secondary bg-surface-soft py-3.5 pr-14 text-text placeholder:text-text-muted shadow-sm outline-none transition-all duration-200 focus:border-primary focus:bg-surface focus:ring-4 focus:ring-primary/10 disabled:cursor-not-allowed disabled:opacity-60"
         disabled={loading}
         autoComplete="new-password"
       />
@@ -149,59 +152,59 @@ const ResetPassword = () => {
         type="button"
         onClick={onToggle}
         disabled={loading}
-        className="absolute right-3 top-3 text-gray-500"
+        className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium text-text-secondary transition-colors hover:text-primary disabled:cursor-not-allowed disabled:opacity-60"
       >
         {show ? 'Hide' : 'Show'}
       </button>
     </div>
   )
 
-  return (
-    <div className="min-h-screen flex justify-center items-center bg-gray-100">
-      <div className="bg-white p-10 rounded-2xl shadow-xl w-full max-w-md">
+  const errorClasses = 'error-text'
 
-        <h1 className="text-3xl font-bold text-center mb-2">
+  return (
+    <AuthLayout>
+      <div className="text-center">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary shadow-inner">
+          <ShieldCheck size={32} />
+        </div>
+
+        <h1 className="font-display text-3xl font-bold tracking-tight text-text">
           Reset Your Password
         </h1>
 
-        <p className="text-gray-500 text-center mb-8">
+        <p className="mt-2 text-sm text-text-secondary sm:text-base">
           Enter a new password for your account
         </p>
+      </div>
 
-        {error && (
-          <p className="text-red-500 text-sm text-center mb-4">
-            {error}
-          </p>
+      <form onSubmit={handleSubmit} className="mt-8">
+        {error && <p className={errorClasses}>{error}</p>}
+
+        {passwordField(
+          password,
+          setPassword,
+          'Enter New Password',
+          showPassword,
+          () => setShowPassword((s) => !s)
         )}
 
-        <form onSubmit={handleSubmit}>
-          {passwordField(
-            password,
-            setPassword,
-            'Enter New Password',
-            showPassword,
-            () => setShowPassword((s) => !s)
-          )}
+        {passwordField(
+          confirmPassword,
+          setConfirmPassword,
+          'Confirm Password',
+          showConfirmPassword,
+          () => setShowConfirmPassword((s) => !s)
+        )}
 
-          {passwordField(
-            confirmPassword,
-            setConfirmPassword,
-            'Confirm Password',
-            showConfirmPassword,
-            () => setShowConfirmPassword((s) => !s)
-          )}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-blue-600 text-white p-3 rounded-lg disabled:opacity-50"
-          >
-            {loading ? 'Resetting...' : 'Reset Password'}
-          </button>
-        </form>
-
-      </div>
-    </div>
+        <button
+          type="submit"
+          disabled={loading}
+          className="btn-primary-lg mt-6"
+        >
+          {loading ? 'Resetting...' : 'Reset Password'}
+        </button>
+      </form>
+    </AuthLayout>
   )
 }
 
