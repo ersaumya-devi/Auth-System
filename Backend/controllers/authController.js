@@ -9,13 +9,19 @@ const bcrypt = require('bcryptjs')
 // EMAIL TRANSPORTER
 // ========================================
 
+
 const transporter = nodemailer.createTransport({
-  service: 'gmail',
+  host: "smtp.gmail.com",
+  port: 465,
+  secure: true,
   auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS
-  }
-})
+    user: (process.env.EMAIL_USER || "").trim(),
+    pass: (process.env.EMAIL_PASS || "").replace(/\s+/g, "")
+  },
+  connectionTimeout: 15000,
+  greetingTimeout: 15000,
+  socketTimeout: 20000
+});
 
 // ========================================
 // HELPER: GENERATE OTP
@@ -52,26 +58,46 @@ const generateAccessToken = (userId) => {
 // HELPER: SEND OTP EMAIL
 // ========================================
 
-const sendOTPEmail = async (email, name, otp, purpose) => {
-  const isPasswordReset = purpose === 'password-reset'
 
-  await transporter.sendMail({
-    from: process.env.EMAIL_USER,
-    to: email,
-    subject: isPasswordReset
-      ? 'Password Reset OTP'
-      : 'Email Verification OTP',
-    text: `Hello ${name},
+const sendOTPEmail = async (email, name, otp, purpose) => {
+  if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+    throw new Error("EMAIL_USER or EMAIL_PASS missing in .env");
+  }
+
+  const isPasswordReset = purpose === 'password-reset';
+
+  try {
+    const info = await transporter.sendMail({
+      from: process.env.EMAIL_USER,
+      to: email,
+      subject: isPasswordReset
+        ? 'Password Reset OTP'
+        : 'Email Verification OTP',
+      text: `Hello ${name},
 
 Your OTP is: ${otp}
 
 This OTP is valid for 5 minutes.
 
 Please do not share this OTP with anyone.`
-  })
-}
+    });
 
-// ========================================
+    console.log("OTP EMAIL SENT:", info.messageId);
+    return info;
+
+  } catch (error) {
+    console.error("ACTUAL SMTP ERROR:", {
+      code: error.code,
+      command: error.command,
+      response: error.response,
+      message: error.message
+    });
+
+    throw error;
+  }
+};
+
+// =======================================
 // 1. REGISTER USER
 // ========================================
 
