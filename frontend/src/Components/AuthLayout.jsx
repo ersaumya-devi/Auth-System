@@ -6,18 +6,17 @@ const AuthLayout = ({ children }) => {
     <div className="relative flex min-h-screen overflow-x-hidden bg-background">
 
       {/* Animated Background Video */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        poster="/Images/Register-bg.jpg"
-        className="fixed inset-0 z-0 h-full w-full object-cover"
-        aria-hidden="true"
-      >
-        <source src="/Videos/background1.mp4" type="video/mp4" />
-      </video>
+     <video
+  autoPlay
+  muted
+  loop
+  playsInline
+  preload="auto"
+  className="fixed inset-0 z-0 h-full w-full object-cover"
+  aria-hidden="true"
+>
+  <source src="/Videos/background1.mp4" type="video/mp4" />
+</video>
 
       {/* Dark Navy Overlay */}
       <div className="pointer-events-none fixed inset-0 z-[1] bg-background/40" />
