@@ -1,6 +1,6 @@
 
 const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api/auth'
+  import.meta.env.VITE_API_BASE_URL || 'https://auth-system-bd.onrender.com/api/auth'
 ).replace(/\/$/, '')
 
 // Common API request function

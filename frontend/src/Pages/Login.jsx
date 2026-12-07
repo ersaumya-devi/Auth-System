@@ -9,7 +9,6 @@ import { Mail, Lock, ArrowLeft, LogIn } from 'lucide-react'
 const Login = () => {
   const navigate = useNavigate()
   const toast = useToast()
-
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
@@ -62,7 +61,7 @@ const Login = () => {
       <button
         type="button"
         onClick={() => navigate('/')}
-        className="mb-7 flex items-center gap-2 text-text-secondary transition-all duration-200 hover:-translate-x-0.5 hover:text-primary"
+        className="mb-7 flex items-center gap-2 text-text-secondary transition-all duration-200 hover:-translate-x-0.5"
       >
         <ArrowLeft size={18} />
         Back to Login

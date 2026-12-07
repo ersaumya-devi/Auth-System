@@ -1,5 +1,6 @@
 
 import { useEffect } from 'react'
+
 import {
   BrowserRouter,
   Routes,
@@ -33,103 +34,50 @@ const AuthGate = () => {
   const navigate = useNavigate()
 
   useEffect(() => {
-    if (isAuthenticated()) {
-      navigate('/dashboard', { replace: true })
+    if (!isAuthenticated()) {
+      navigate('/login', { replace: true })
     }
   }, [navigate])
 
-  return <Outlet />
+  return isAuthenticated() ? <Outlet /> : null
 }
 
 function App() {
   return (
     <BrowserRouter>
       <ToastProvider>
-
         <Routes>
 
           {/* Register Page */}
-          <Route
-            path="/"
-            element={<Register />}
-          />
+          <Route path="/" element={<Register />} />
 
-          {/* Login Method Selection */}
-          <Route
-            path="/login"
-            element={<AuthMethod />}
-          />
-
+          {/* Login */}
+          <Route path="/login" element={<AuthMethod />} />
 
           {/* Email Password Login */}
-          <Route
-            path="/email-password"
-            element={<EmailPassword />}
-          />
+          <Route path="/email-password" element={<EmailPassword />} />
 
           {/* Email OTP Login */}
-          <Route
-            path="/email-otp"
-            element={<EmailOTP />}
-          />
+          <Route path="/email-otp" element={<EmailOTP />} />
 
           {/* Phone Login */}
-          <Route
-            path="/phone-login"
-            element={<PhoneLogin />}
-          />
+          <Route path="/phone-login" element={<PhoneLogin />} />
 
           {/* OTP Verification */}
-          <Route
-            path="/verify-otp"
-            element={<VerifyOTP />}
-          />
+          <Route path="/verify-otp" element={<VerifyOTP />} />
+          <Route path="/verify-phone-otp" element={<VerifyPhoneOTP />} />
 
-          <Route
-            path="/verify-phone-otp"
-            element={<VerifyPhoneOTP />}
-          />
+          {/* Password Routes */}
+          <Route path="/set-password" element={<SetPassword />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-otp" element={<ResetOTP />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
 
-          {/* Set Password */}
-          <Route
-            path="/set-password"
-            element={<SetPassword />}
-          />
-
-          {/* Forgot Password */}
-          <Route
-            path="/forgot-password"
-            element={<ForgotPassword />}
-          />
-
-          <Route
-            path="/reset-otp"
-            element={<ResetOTP />}
-          />
-
-          <Route
-            path="/reset-password"
-            element={<ResetPassword />}
-          />
-
-          {/* Dashboard */}
-          <Route
-            element={<AuthGate />}
-          >
-            <Route
-              path="/dashboard"
-              element={<Dashboard />}
-            />
-
-            <Route
-              path="/profile"
-              element={<Profile />}
-            />
-
-            <Route
-              path="/settings"
-              element={<Settings />}
-            />
+          {/* Protected Routes */}
+          <Route element={<AuthGate />}>
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/settings" element={<Settings />} />
           </Route>
 
           {/* Old Login URL Redirect */}
@@ -145,7 +93,6 @@ function App() {
           />
 
         </Routes>
-
       </ToastProvider>
     </BrowserRouter>
   )
