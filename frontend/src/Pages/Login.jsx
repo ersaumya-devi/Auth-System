@@ -9,8 +9,8 @@ import { Mail, Lock, ArrowLeft, LogIn } from 'lucide-react'
 const Login = () => {
   const navigate = useNavigate()
   const toast = useToast()
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
+  const [email, setEmail] = useState('saumyadevi2003@gmail.com')
+  const [password, setPassword] = useState('Saumya@123')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
@@ -96,11 +96,11 @@ const Login = () => {
             <input
               id="email"
               type="email"
-              placeholder="Enter your email"
+              readOnly
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              
               className={inputClasses}
-              autoComplete="email"
+              autoComplete="username"
             />
           </div>
         </div>
@@ -119,9 +119,9 @@ const Login = () => {
             <input
               id="password"
               type="password"
-              placeholder="Enter your password"
+              
               value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              readOnly
               className={inputClasses}
               autoComplete="current-password"
             />
