@@ -10,9 +10,8 @@ import { AuthLayout } from '../Components/AuthLayout'
 const EmailPassword = () => {
   const navigate = useNavigate()
   const toast = useToast()
-
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
+  const [email, setEmail] = useState('saumyadevi2003@gmail.com')
+  const [password, setPassword] = useState('Saumya@123')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -111,14 +110,10 @@ const EmailPassword = () => {
           <input
             id="email"
             type="email"
-            placeholder="Enter your email"
             value={email}
-            onChange={(e) => {
-              setEmail(e.target.value)
-              setError('')
-            }}
+            readOnly
             className={inputClasses}
-            autoComplete="email"
+            autoComplete="username"
           />
         </div>
 
@@ -135,7 +130,7 @@ const EmailPassword = () => {
           <input
             id="password"
             type={showPassword ? 'text' : 'password'}
-            placeholder="Enter your password"
+            readOnly
             value={password}
             onChange={(e) => {
               setPassword(e.target.value)
